@@ -9,3 +9,24 @@ h1 {
     font-weight: bold;
 }
 
+.card {
+    border: none;
+    border-radius: 15px;
+}
+
+.form-control,
+.form-select {
+    padding: 12px;
+}
+
+.btn {
+    border-radius: 8px;
+}
+
+.bus-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    box-shadow: 0 3px 10px #ddd;
+}
