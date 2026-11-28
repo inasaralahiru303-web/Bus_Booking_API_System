@@ -30,4 +30,31 @@ function searchBus() {
             </button>
         </div>
 
-        
+        <div class="bus-card">
+            <h5>Normal Bus</h5>
+            <p>${from} → ${to}</p>
+            <p>Departure: 10:00 AM</p>
+            <p>Price: Rs. 1000</p>
+            <button class="btn btn-success"
+                onclick="bookBus('Normal Bus')">
+                Book Now
+            </button>
+        </div>
+
+        <div class="bus-card">
+            <h5>Normal Bus</h5>
+            <p>${from} → ${to}</p>
+            <p>Departure: 12:15 AM</p>
+            <p>Price: Rs. 1300</p>
+            <button class="btn btn-success"
+                onclick="bookBus('Normal Bus')">
+                Book Now
+            </button>
+        </div>
+    `;
+}
+
+function bookBus(busName) {
+
+    alert("Your booking is successful! " + busName);
+}
