@@ -10,4 +10,24 @@ function searchBus() {
         return;
     }
 
-   
+    if (from === to) {
+        alert("Please select different locations!");
+        return;
+    }
+
+    document.getElementById("results").innerHTML = `
+
+        <h4 class="mb-3">Available Buses</h4>
+
+        <div class="bus-card">
+            <h5>Super Luxury Bus</h5>
+            <p>${from} → ${to}</p>
+            <p>Departure: 08:00 AM</p>
+            <p>Price: Rs. 1500</p>
+            <button class="btn btn-success"
+                onclick="bookBus('Super Luxury Bus')">
+                Book Now
+            </button>
+        </div>
+
+        
