@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,295 +10,291 @@
     <link rel="stylesheet" href="app/style.css">
 
     <!-- Leaflet Map CSS -->
-    <link rel="stylesheet"
-    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 
 <body>
 
-<header class="topbar">
-    <a class="brand" href="#">🚌 Go<span>Bus</span></a>
+    <header class="topbar">
+        <a class="brand" href="#">🚌 Go<span>Bus</span></a>
 
-    <nav>
-        <a href="#search">Find Buses</a>
-        <a href="#how">How it works</a>
-        <a href="#booking">My Booking</a>
-    </nav>
+        <nav>
+            <a href="#search">Find Buses</a>
+            <a href="#how">How it works</a>
+            <a href="#booking">My Booking</a>
+        </nav>
 
-    <button class="outline"
-    onclick="document.querySelector('#search').scrollIntoView()">
-        Book a seat
-    </button>
-</header>
-
-<!-- Hero Section -->
-
-<section class="hero">
-
-    <div class="hero-copy">
-
-        <p class="eyebrow">TRAVEL SMART • TRAVEL EASY</p>
-
-        <h1>Your journey,<br>
-        <em>one click away.</em></h1>
-
-        <p>
-            Search bus schedules, explore routes
-            and reserve your favourite seat.
-        </p>
-
-        <a class="primary" href="#search">
-            Find your bus →
-        </a>
-
-    </div>
-
-    <div class="hero-art">
-        <div class="sun"></div>
-        <div class="road"></div>
-        <div class="bus-art">🚌</div>
-    </div>
-
-</section>
-
-<main>
-
-<!-- Search Section -->
-
-<section id="search" class="panel search-panel">
-
-    <div class="section-head">
-        <div>
-            <p class="eyebrow">PLAN YOUR TRIP</p>
-            <h2>Where would you like to go?</h2>
-        </div>
-
-        <span class="live-pill">● Schedule search</span>
-    </div>
-
-    <form id="searchForm" class="search-grid">
-
-        <label>From
-            <select id="from" required>
-                <option value="Colombo">Colombo</option>
-                <option>Panadura</option>
-                <option>Moratuwa</option>
-                <option>Galle</option>
-                <option>Kandy</option>
-                <option>Kurunegala</option>
-                <option>Matara</option>
-                <option>Negombo</option>
-            </select>
-        </label>
-
-        <label>To
-            <select id="to" required>
-                <option>Galle</option>
-                <option>Colombo</option>
-                <option>Panadura</option>
-                <option>Moratuwa</option>
-                <option>Kandy</option>
-                <option>Kurunegala</option>
-                <option>Matara</option>
-                <option>Negombo</option>
-            </select>
-        </label>
-
-        <label>Travel Date
-            <input type="date" id="travelDate" required>
-        </label>
-
-        <label>Passengers
-            <select id="passengers">
-                <option>1</option>
-                <option>2</option>
-                <option>3</option>
-                <option>4</option>
-                <option>5</option>
-            </select>
-        </label>
-
-        <button class="primary search-btn" type="submit">
-            Search Buses →
+        <button class="outline" onclick="document.querySelector('#search').scrollIntoView()">
+            Book a seat
         </button>
+    </header>
 
-    </form>
+    <!-- Hero Section -->
 
-    <p class="hint">
-        Demo schedules are included.
-        Real schedules require an operator API.
-    </p>
+    <section class="hero">
 
-</section>
+        <div class="hero-copy">
 
-<!-- Bus Results -->
+            <p class="eyebrow">TRAVEL SMART • TRAVEL EASY</p>
 
-<section class="results-section" id="resultsSection">
+            <h1>Your journey,<br>
+                <em>one click away.</em>
+            </h1>
 
-    <div class="section-head">
-        <div>
-            <p class="eyebrow">AVAILABLE SERVICES</p>
-            <h2 id="resultsTitle">Popular bus services</h2>
-        </div>
-
-        <span id="resultCount" class="muted"></span>
-    </div>
-
-    <div id="busList" class="bus-list"></div>
-
-</section>
-
-<!-- Route Map -->
-
-<section class="route-section">
-
-    <div>
-        <p class="eyebrow">ROUTE EXPLORER</p>
-
-        <h2>See your journey on the map</h2>
-
-        <p class="muted">
-            Explore your bus route and travel distance.
-        </p>
-
-        <div id="routeSummary" class="route-summary">
-            Search and select a bus to view its route.
-        </div>
-    </div>
-
-    <div id="map"></div>
-
-</section>
-
-<!-- Seat Booking -->
-
-<section id="booking" class="panel booking-panel">
-
-    <div class="section-head">
-        <div>
-            <p class="eyebrow">YOUR RESERVATION</p>
-            <h2>Choose your seats</h2>
-        </div>
-    </div>
-
-    <div id="bookingEmpty" class="empty">
-        Select a bus above to open the seat map.
-    </div>
-
-    <div id="bookingArea"
-    class="booking-layout hidden">
-
-        <div>
-
-            <div class="seat-legend">
-                <span>🟩 Available</span>
-                <span>🟦 Selected</span>
-                <span>⬜ Booked</span>
-            </div>
-
-            <div class="bus-shell">
-
-                <div class="driver">DRIVER</div>
-
-                <div id="seatGrid" class="seat-grid"></div>
-
-            </div>
-
-        </div>
-
-        <div class="booking-details">
-
-            <h3 id="selectedBusName">
-                Selected service
-            </h3>
-
-            <p id="selectedBusMeta" class="muted"></p>
-
-            <div class="summary-line">
-                <span>Seats</span>
-                <b id="selectedSeats">None</b>
-            </div>
-
-            <div class="summary-line">
-                <span>Passengers</span>
-                <b id="passengerCount">1</b>
-            </div>
-
-            <div class="summary-line total">
-                <span>Total</span>
-                <b id="totalPrice">LKR 0</b>
-            </div>
-
-            <label>Passenger Name
-                <input id="customerName"
-                placeholder="Your full name">
-            </label>
-
-            <label>Phone Number
-                <input id="customerPhone"
-                placeholder="07X XXX XXXX">
-            </label>
-
-            <button id="confirmBtn" class="primary full">
-                Confirm Booking
-            </button>
-
-            <p class="hint">
-                Demo booking only.
+            <p>
+                Search bus schedules, explore routes
+                and reserve your favourite seat.
             </p>
 
+            <a class="primary" href="#search">
+                Find your bus →
+            </a>
+
         </div>
 
-    </div>
+        <div class="hero-art">
+            <div class="sun"></div>
+            <div class="road"></div>
+            <div class="bus-art">🚌</div>
+        </div>
 
-    <div id="confirmation"
-    class="confirmation hidden"></div>
+    </section>
 
-</section>
+    <main>
 
-<!-- How it works -->
+        <!-- Search Section -->
 
-<section id="how" class="how">
+        <section id="search" class="panel search-panel">
 
-    <p class="eyebrow">SIMPLE BOOKING</p>
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">PLAN YOUR TRIP</p>
+                    <h2>Where would you like to go?</h2>
+                </div>
 
-    <h2>Three steps to your seat</h2>
+                <span class="live-pill">● Schedule search</span>
+            </div>
 
-    <div class="steps">
+            <form id="searchForm" class="search-grid">
 
-        <article>
-            <b>01</b>
-            <h3>Search</h3>
-            <p>Choose your starting point and destination.</p>
-        </article>
+                <label>From
+                    <select id="from" required>
+                        <option value="Colombo">Colombo</option>
+                        <option>Panadura</option>
+                        <option>Moratuwa</option>
+                        <option>Galle</option>
+                        <option>Kandy</option>
+                        <option>Kurunegala</option>
+                        <option>Matara</option>
+                        <option>Negombo</option>
+                    </select>
+                </label>
 
-        <article>
-            <b>02</b>
-            <h3>Select</h3>
-            <p>Choose your bus and available seats.</p>
-        </article>
+                <label>To
+                    <select id="to" required>
+                        <option>Galle</option>
+                        <option>Colombo</option>
+                        <option>Panadura</option>
+                        <option>Moratuwa</option>
+                        <option>Kandy</option>
+                        <option>Kurunegala</option>
+                        <option>Matara</option>
+                        <option>Negombo</option>
+                    </select>
+                </label>
 
-        <article>
-            <b>03</b>
-            <h3>Confirm</h3>
-            <p>Enter passenger details and confirm booking.</p>
-        </article>
+                <label>Travel Date
+                    <input type="date" id="travelDate" required>
+                </label>
 
-    </div>
+                <label>Passengers
+                    <select id="passengers">
+                        <option>1</option>
+                        <option>2</option>
+                        <option>3</option>
+                        <option>4</option>
+                        <option>5</option>
+                    </select>
+                </label>
 
-</section>
+                <button class="primary search-btn" type="submit">
+                    Search Buses →
+                </button>
 
-</main>
+            </form>
 
-<footer>
-    © 2026 GoBus - Smart Bus Booking System
-</footer>
+            <p class="hint">
+                Demo schedules are included.
+                Real schedules require an operator API.
+            </p>
 
-<!-- Leaflet Map JS -->
+        </section>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+        <!-- Bus Results -->
 
-<script src="app/app.js"></script>
+        <section class="results-section" id="resultsSection">
+
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">AVAILABLE SERVICES</p>
+                    <h2 id="resultsTitle">Popular bus services</h2>
+                </div>
+
+                <span id="resultCount" class="muted"></span>
+            </div>
+
+            <div id="busList" class="bus-list"></div>
+
+        </section>
+
+        <!-- Route Map -->
+
+        <section class="route-section">
+
+            <div>
+                <p class="eyebrow">ROUTE EXPLORER</p>
+
+                <h2>See your journey on the map</h2>
+
+                <p class="muted">
+                    Explore your bus route and travel distance.
+                </p>
+
+                <div id="routeSummary" class="route-summary">
+                    Search and select a bus to view its route.
+                </div>
+            </div>
+
+            <div id="map"></div>
+
+        </section>
+
+        <!-- Seat Booking -->
+
+        <section id="booking" class="panel booking-panel">
+
+            <div class="section-head">
+                <div>
+                    <p class="eyebrow">YOUR RESERVATION</p>
+                    <h2>Choose your seats</h2>
+                </div>
+            </div>
+
+            <div id="bookingEmpty" class="empty">
+                Select a bus above to open the seat map.
+            </div>
+
+            <div id="bookingArea" class="booking-layout hidden">
+
+                <div>
+
+                    <div class="seat-legend">
+                        <span>🟩 Available</span>
+                        <span>🟦 Selected</span>
+                        <span>⬜ Booked</span>
+                    </div>
+
+                    <div class="bus-shell">
+
+                        <div class="driver">DRIVER</div>
+
+                        <div id="seatGrid" class="seat-grid"></div>
+
+                    </div>
+
+                </div>
+
+                <div class="booking-details">
+
+                    <h3 id="selectedBusName">
+                        Selected service
+                    </h3>
+
+                    <p id="selectedBusMeta" class="muted"></p>
+
+                    <div class="summary-line">
+                        <span>Seats</span>
+                        <b id="selectedSeats">None</b>
+                    </div>
+
+                    <div class="summary-line">
+                        <span>Passengers</span>
+                        <b id="passengerCount">1</b>
+                    </div>
+
+                    <div class="summary-line total">
+                        <span>Total</span>
+                        <b id="totalPrice">LKR 0</b>
+                    </div>
+
+                    <label>Passenger Name
+                        <input id="customerName" placeholder="Your full name">
+                    </label>
+
+                    <label>Phone Number
+                        <input id="customerPhone" placeholder="07X XXX XXXX">
+                    </label>
+
+                    <button id="confirmBtn" class="primary full">
+                        Confirm Booking
+                    </button>
+
+                    <p class="hint">
+                        Demo booking only.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div id="confirmation" class="confirmation hidden"></div>
+
+        </section>
+
+        <!-- How it works -->
+
+        <section id="how" class="how">
+
+            <p class="eyebrow">SIMPLE BOOKING</p>
+
+            <h2>Three steps to your seat</h2>
+
+            <div class="steps">
+
+                <article>
+                    <b>01</b>
+                    <h3>Search</h3>
+                    <p>Choose your starting point and destination.</p>
+                </article>
+
+                <article>
+                    <b>02</b>
+                    <h3>Select</h3>
+                    <p>Choose your bus and available seats.</p>
+                </article>
+
+                <article>
+                    <b>03</b>
+                    <h3>Confirm</h3>
+                    <p>Enter passenger details and confirm booking.</p>
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 GoBus - Smart Bus Booking System
+    </footer>
+
+    <!-- Leaflet Map JS -->
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="app/app.js"></script>
 
 </body>
+
 </html>
