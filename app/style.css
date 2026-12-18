@@ -1,0 +1,584 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+:root {
+    --ink: #132b2b;
+    --green: #087f68;
+    --mint: #e8f5ef;
+    --lime: #c8f169;
+    --muted: #71817d;
+    --line: #e2eae5;
+    --white: #fff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: #f7faf7;
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* Header */
+
+.topbar {
+    height: 78px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    font: 800 25px Manrope;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.brand span {
+    color: var(--green);
+}
+
+nav {
+    display: flex;
+    gap: 32px;
+}
+
+nav a {
+    color: #52625e;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.outline {
+    background: white;
+    border: 1px solid var(--green);
+    color: var(--green);
+    padding: 12px 20px;
+    border-radius: 9px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Hero */
+
+.hero {
+    padding: 70px 9%;
+    min-height: 430px;
+    background: linear-gradient(115deg, #eaf6ed, #f5f9e8);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.hero-copy {
+    max-width: 500px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--green);
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.hero h1 {
+    font: 800 clamp(42px, 6vw, 68px)/1.08 Manrope;
+    margin: 0 0 18px;
+    letter-spacing: -2px;
+}
+
+.hero h1 em {
+    color: var(--green);
+    font-style: normal;
+}
+
+.hero-copy p {
+    color: #60716b;
+    line-height: 1.7;
+}
+
+.hero-art {
+    height: 260px;
+    width: 42%;
+    position: relative;
+    background: #d5ebd9;
+    border-radius: 48% 52% 38% 62%;
+    display: grid;
+    place-items: center;
+}
+
+.sun {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: #d4ef8a;
+    right: 17%;
+    top: 10px;
+}
+
+.road {
+    position: absolute;
+    width: 130%;
+    height: 62px;
+    background: #45645c;
+    bottom: 30px;
+    transform: rotate(-9deg);
+    border-radius: 50%;
+}
+
+.bus-art {
+    font-size: 100px;
+    z-index: 1;
+}
+
+/* Buttons */
+
+.primary {
+    display: inline-block;
+    background: var(--green);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 14px 22px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.primary:hover {
+    background: #066653;
+}
+
+/* Main */
+
+main {
+    max-width: 1180px;
+    margin: auto;
+    padding: 45px 24px;
+}
+
+.panel {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 12px 40px #1a443008;
+}
+
+.section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.section-head h2,
+.route-section h2,
+.how h2 {
+    font: 800 26px Manrope;
+    margin: 0;
+}
+
+.live-pill {
+    background: var(--mint);
+    color: var(--green);
+    border-radius: 30px;
+    padding: 8px 13px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Search */
+
+.search-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr .7fr auto;
+    gap: 13px;
+    align-items: end;
+}
+
+.search-grid label,
+.booking-details label {
+    display: grid;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #50615b;
+}
+
+.search-grid input,
+.search-grid select,
+.booking-details input {
+    height: 47px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 0 12px;
+    background: white;
+    color: var(--ink);
+    font: 14px 'DM Sans';
+    width: 100%;
+}
+
+.search-btn {
+    height: 47px;
+    white-space: nowrap;
+}
+
+.hint,
+.muted {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+/* Bus Results */
+
+.results-section {
+    padding: 55px 0;
+}
+
+.bus-list {
+    display: grid;
+    gap: 13px;
+}
+
+.bus-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 19px 22px;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr .7fr auto;
+    gap: 15px;
+    align-items: center;
+}
+
+.bus-card h3 {
+    font: 700 16px Manrope;
+    margin: 0 0 5px;
+}
+
+.bus-card p {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0;
+}
+
+.time {
+    font: 800 19px Manrope;
+}
+
+.fare {
+    font: 800 18px Manrope;
+    color: var(--green);
+}
+
+/* Route Map */
+
+.route-section {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 30px;
+    align-items: center;
+    margin: 15px 0 55px;
+}
+
+.route-section p {
+    line-height: 1.7;
+}
+
+.route-summary {
+    background: var(--mint);
+    border-radius: 12px;
+    padding: 17px;
+    margin-top: 22px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+#map {
+    height: 340px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    z-index: 1;
+}
+
+/* Booking */
+
+.booking-panel {
+    margin-bottom: 60px;
+}
+
+.empty {
+    padding: 35px;
+    text-align: center;
+    background: #f7faf7;
+    border-radius: 12px;
+    color: var(--muted);
+}
+
+.hidden {
+    display: none !important;
+}
+
+.booking-layout {
+    display: grid;
+    grid-template-columns: 1fr .85fr;
+    gap: 35px;
+}
+
+.seat-legend {
+    display: flex;
+    gap: 16px;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 14px;
+}
+
+/* Bus Seat Layout */
+
+.bus-shell {
+    max-width: 390px;
+    background: #f5f8f5;
+    border: 1px solid #dfe9e2;
+    border-radius: 60px 60px 18px 18px;
+    padding: 24px;
+    margin: auto;
+}
+
+.driver {
+    text-align: center;
+    border: 1px dashed #a9bbb0;
+    padding: 10px;
+    border-radius: 9px;
+    margin-bottom: 18px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #80928a;
+}
+
+.seat-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 11px;
+}
+
+.seat {
+    height: 43px;
+    border: 1px solid #a9d4b8;
+    background: #e3f3e7;
+    border-radius: 9px;
+    color: #176448;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.seat:nth-child(5n+3) {
+    margin-right: 15px;
+}
+
+.seat.selected {
+    background: #c8e9ff;
+    border-color: #2994d0;
+    color: #075c91;
+}
+
+.seat.booked {
+    background: #e1e5e2;
+    border-color: #d4dad6;
+    color: #9aa49f;
+    cursor: not-allowed;
+}
+
+/* Booking Details */
+
+.booking-details {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px;
+}
+
+.booking-details h3 {
+    font: 800 19px Manrope;
+    margin: 0 0 4px;
+}
+
+.booking-details label {
+    margin: 18px 0;
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+}
+
+.total {
+    font-size: 16px;
+}
+
+.total b {
+    color: var(--green);
+    font-size: 20px;
+}
+
+.full {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.confirmation {
+    background: var(--mint);
+    border: 1px solid #c8e6d1;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 18px;
+    line-height: 1.8;
+}
+
+/* Steps */
+
+.how {
+    padding: 15px 0 55px;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.steps article {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px;
+}
+
+.steps article b {
+    color: var(--green);
+    font: 800 24px Manrope;
+}
+
+.steps h3 {
+    font: 700 18px Manrope;
+    margin: 13px 0 7px;
+}
+
+.steps p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #102e2a;
+    color: #c4d5ce;
+    font-size: 12px;
+}
+
+/* Responsive */
+
+@media(max-width:850px) {
+
+    .search-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .search-btn {
+        grid-column: span 2;
+    }
+
+    .bus-card {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .route-section,
+    .booking-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-art {
+        width: 40%;
+    }
+}
+
+@media(max-width:560px) {
+
+    .topbar {
+        padding: 0 5%;
+        height: 65px;
+    }
+
+    nav {
+        display: none;
+    }
+
+    .hero {
+        padding: 55px 7%;
+    }
+
+    .hero h1 {
+        font-size: 46px;
+    }
+
+    .hero-art {
+        display: none;
+    }
+
+    main {
+        padding: 25px 14px;
+    }
+
+    .panel {
+        padding: 19px;
+    }
+
+    .search-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .search-btn {
+        grid-column: auto;
+    }
+
+    .bus-card {
+        grid-template-columns: 1fr 1fr;
+        padding: 16px;
+    }
+
+    .bus-card button {
+        grid-column: span 2;
+    }
+
+    .steps {
+        grid-template-columns: 1fr;
+    }
+
+    .route-section {
+        gap: 18px;
+    }
+
+    #map {
+        height: 280px;
+    }
+}
