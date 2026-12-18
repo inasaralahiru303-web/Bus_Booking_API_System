@@ -31,7 +31,7 @@ const DEMO_SERVICES = [
         arrive: "09:10",
         fare: 1500,
         seats: 40,
-        booked: [2,5,8,13,17,22,28,31]
+        booked: [2, 5, 8, 13, 17, 22, 28, 31]
     },
 
     {
@@ -42,7 +42,7 @@ const DEMO_SERVICES = [
         arrive: "10:50",
         fare: 1850,
         seats: 36,
-        booked: [1,4,7,12,19,24,30]
+        booked: [1, 4, 7, 12, 19, 24, 30]
     },
 
     {
@@ -53,7 +53,7 @@ const DEMO_SERVICES = [
         arrive: "13:30",
         fare: 1100,
         seats: 40,
-        booked: [3,6,9,14,20,27,35]
+        booked: [3, 6, 9, 14, 20, 27, 35]
     },
 
     {
@@ -64,7 +64,7 @@ const DEMO_SERVICES = [
         arrive: "16:40",
         fare: 1600,
         seats: 40,
-        booked: [2,10,11,18,23,29,34]
+        booked: [2, 10, 11, 18, 23, 29, 34]
     }
 
 ];
@@ -79,12 +79,11 @@ let selected = [];
 
 const dateInput = $("travelDate");
 
-dateInput.min = new Date().toISOString().slice(0,10);
+dateInput.min = new Date().toISOString().slice(0, 10);
 dateInput.value = dateInput.min;
 
 
 // Initialize Map
-
 const map = L.map("map").setView([7.1, 80.1], 8);
 
 L.tileLayer(
@@ -100,8 +99,7 @@ let markers = [];
 
 
 // Search Bus
-
-$("searchForm").addEventListener("submit", function(e) {
+$("searchForm").addEventListener("submit", function (e) {
 
     e.preventDefault();
 
@@ -109,13 +107,12 @@ $("searchForm").addEventListener("submit", function(e) {
 
 });
 
-
 function searchBuses() {
 
     const from = $("from").value;
     const to = $("to").value;
 
-    if(from === to) {
+    if (from === to) {
 
         alert("Please choose two different cities.");
         return;
@@ -144,7 +141,6 @@ function searchBuses() {
 
 
 // Display Buses
-
 function renderBuses() {
 
     $("busList").innerHTML = services.map(bus => `
@@ -196,11 +192,8 @@ function selectBus(id) {
     selected = [];
 
     $("bookingEmpty").classList.add("hidden");
-
     $("bookingArea").classList.remove("hidden");
-
     $("confirmation").classList.add("hidden");
-
     $("selectedBusName").textContent =
         activeBus.operator + " · " + activeBus.type;
 
@@ -208,9 +201,7 @@ function selectBus(id) {
         `${activeBus.from} → ${activeBus.to} | ${activeBus.depart} - ${activeBus.arrive} | ${dateInput.value}`;
 
     renderSeats();
-
     updateSummary();
-
     showRoute(activeBus.from, activeBus.to);
 
     $("booking").scrollIntoView({
@@ -221,13 +212,12 @@ function selectBus(id) {
 
 
 // Display Bus Seats
-
 function renderSeats() {
 
     const count = activeBus.seats;
 
     $("seatGrid").innerHTML = Array.from(
-        {length: count},
+        { length: count },
         (_, i) => {
 
             let n = i + 1;
@@ -263,13 +253,13 @@ function renderSeats() {
 
 function toggleSeat(n) {
 
-    if(selected.includes(n)) {
+    if (selected.includes(n)) {
 
         selected = selected.filter(x => x !== n);
 
     }
 
-    else if(selected.length >= Number($("passengers").value)) {
+    else if (selected.length >= Number($("passengers").value)) {
 
         alert("You have reached the passenger limit.");
 
@@ -292,9 +282,9 @@ function toggleSeat(n) {
 
 // Passenger Count Change
 
-$("passengers").addEventListener("change", function() {
+$("passengers").addEventListener("change", function () {
 
-    if(selected.length > Number(this.value)) {
+    if (selected.length > Number(this.value)) {
 
         selected = selected.slice(0, Number(this.value));
 
@@ -314,8 +304,8 @@ function updateSummary() {
     $("selectedSeats").textContent =
 
         selected.length
-        ? selected.sort((a,b) => a-b).join(", ")
-        : "None";
+            ? selected.sort((a, b) => a - b).join(", ")
+            : "None";
 
     $("passengerCount").textContent =
         $("passengers").value;
@@ -336,7 +326,7 @@ async function showRoute(from, to) {
 
     const b = cities[to];
 
-    if(!a || !b) return;
+    if (!a || !b) return;
 
     // Remove old route
 
@@ -344,7 +334,7 @@ async function showRoute(from, to) {
 
     markers = [];
 
-    if(routeLayer) {
+    if (routeLayer) {
 
         map.removeLayer(routeLayer);
 
@@ -368,11 +358,11 @@ async function showRoute(from, to) {
         // OSRM Routing API
 
         const url =
-        `https://router.project-osrm.org/route/v1/driving/${a[1]},${a[0]};${b[1]},${b[0]}?overview=full&geometries=geojson`;
+            `https://router.project-osrm.org/route/v1/driving/${a[1]},${a[0]};${b[1]},${b[0]}?overview=full&geometries=geojson`;
 
         const response = await fetch(url);
 
-        if(!response.ok) {
+        if (!response.ok) {
 
             throw new Error("Route service unavailable");
 
@@ -380,7 +370,7 @@ async function showRoute(from, to) {
 
         const data = await response.json();
 
-        if(!data.routes || !data.routes.length) {
+        if (!data.routes || !data.routes.length) {
 
             throw new Error("No route found");
 
@@ -410,19 +400,19 @@ async function showRoute(from, to) {
 
         map.fitBounds(routeLayer.getBounds(), {
 
-            padding: [25,25]
+            padding: [25, 25]
 
         });
 
         $("routeSummary").textContent =
 
-            `${from} → ${to} · Road distance: ${km} km · Estimated driving time: ${Math.floor(mins/60)}h ${mins%60}m.`;
+            `${from} → ${to} · Road distance: ${km} km · Estimated driving time: ${Math.floor(mins / 60)}h ${mins % 60}m.`;
 
     }
 
-    catch(error) {
+    catch (error) {
 
-        map.fitBounds([a,b], {padding:[30,30]});
+        map.fitBounds([a, b], { padding: [30, 30] });
 
         $("routeSummary").textContent =
             `${from} → ${to}. Route service unavailable.`;
@@ -434,15 +424,15 @@ async function showRoute(from, to) {
 
 // Confirm Booking
 
-$("confirmBtn").addEventListener("click", function() {
+$("confirmBtn").addEventListener("click", function () {
 
-    if(!activeBus) return;
+    if (!activeBus) return;
 
     const name = $("customerName").value.trim();
 
     const phone = $("customerPhone").value.trim();
 
-    if(selected.length === 0) {
+    if (selected.length === 0) {
 
         alert("Please choose at least one seat.");
 
@@ -450,7 +440,7 @@ $("confirmBtn").addEventListener("click", function() {
 
     }
 
-    if(!name || !/^0\d{9}$/.test(phone)) {
+    if (!name || !/^0\d{9}$/.test(phone)) {
 
         alert("Enter your name and valid 10-digit phone number.");
 
@@ -462,7 +452,7 @@ $("confirmBtn").addEventListener("click", function() {
 
     const booking = {
 
-        ref: "GB" + Math.random().toString(36).slice(2,8).toUpperCase(),
+        ref: "GB" + Math.random().toString(36).slice(2, 8).toUpperCase(),
 
         name: name,
 
@@ -552,7 +542,6 @@ $("confirmBtn").addEventListener("click", function() {
 
 
     // Mark selected seats as booked in current session
-
     activeBus.booked.push(...selected);
 
     selected = [];
