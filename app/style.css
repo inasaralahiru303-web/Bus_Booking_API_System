@@ -1,6 +1,5 @@
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
-
 :root {
     --ink: #132b2b;
     --green: #087f68;
@@ -91,23 +90,19 @@ nav a {
     font-weight: 800;
     margin-bottom: 12px;
 }
-
 .hero h1 {
     font: 800 clamp(42px, 6vw, 68px)/1.08 Manrope;
     margin: 0 0 18px;
     letter-spacing: -2px;
 }
-
 .hero h1 em {
     color: var(--green);
     font-style: normal;
 }
-
 .hero-copy p {
     color: #60716b;
     line-height: 1.7;
 }
-
 .hero-art {
     height: 260px;
     width: 42%;
