@@ -26,7 +26,6 @@ body {
 }
 
 /* Header */
-
 .topbar {
     height: 78px;
     padding: 0 7%;
@@ -69,7 +68,6 @@ nav a {
 }
 
 /* Hero */
-
 .hero {
     padding: 70px 9%;
     min-height: 430px;

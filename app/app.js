@@ -494,37 +494,21 @@ $("confirmBtn").addEventListener("click", function () {
     $("confirmation").innerHTML = `
 
         <h3>✓ Booking Saved Successfully!</h3>
-
         <b>Reference: ${booking.ref}</b>
-
         <br>
-
         Passenger: ${booking.name}
-
         <br>
-
         Phone: ${booking.phone}
-
         <br>
-
         Route: ${booking.from} → ${booking.to}
-
         <br>
-
         Date: ${booking.date}
-
         <br>
-
         Bus: ${booking.operator}
-
         <br>
-
         Seats: ${booking.seats.join(", ")}
-
         <br>
-
         <b>Total: LKR ${booking.total.toLocaleString()}</b>
-
         <br>
 
         <small>
