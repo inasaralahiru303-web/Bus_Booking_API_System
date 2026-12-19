@@ -155,7 +155,6 @@ nav a {
 }
 
 /* Main */
-
 main {
     max-width: 1180px;
     margin: auto;
@@ -279,7 +278,6 @@ main {
 }
 
 /* Route Map */
-
 .route-section {
     display: grid;
     grid-template-columns: .8fr 1.2fr;
@@ -309,7 +307,6 @@ main {
 }
 
 /* Booking */
-
 .booking-panel {
     margin-bottom: 60px;
 }
@@ -396,7 +393,6 @@ main {
 }
 
 /* Booking Details */
-
 .booking-details {
     border: 1px solid var(--line);
     border-radius: 14px;
@@ -444,7 +440,6 @@ main {
 }
 
 /* Steps */
-
 .how {
     padding: 15px 0 55px;
 }

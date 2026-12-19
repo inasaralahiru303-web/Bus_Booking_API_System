@@ -488,7 +488,6 @@ $("confirmBtn").addEventListener("click", function () {
 
 
     // Show Confirmation
-
     $("confirmation").classList.remove("hidden");
 
     $("confirmation").innerHTML = `
