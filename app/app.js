@@ -18,7 +18,6 @@ const cities = {
 
 };
 
-
 // Demo Bus Timetable
 
 const DEMO_SERVICES = [
@@ -68,12 +67,9 @@ const DEMO_SERVICES = [
     }
 
 ];
-
-
 let services = [];
 let activeBus = null;
 let selected = [];
-
 
 // Date Setup
 
@@ -81,7 +77,6 @@ const dateInput = $("travelDate");
 
 dateInput.min = new Date().toISOString().slice(0, 10);
 dateInput.value = dateInput.min;
-
 
 // Initialize Map
 const map = L.map("map").setView([7.1, 80.1], 8);
@@ -96,7 +91,6 @@ L.tileLayer(
 
 let routeLayer;
 let markers = [];
-
 
 // Search Bus
 $("searchForm").addEventListener("submit", function (e) {
@@ -138,7 +132,6 @@ function searchBuses() {
     });
 
 }
-
 
 // Display Buses
 function renderBuses() {
